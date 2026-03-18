@@ -1,0 +1,22 @@
+┌─ CUSTOMER AGENTS ─┐    ┌─ YOUR INFRASTRUCTURE ──────────────────────┐
+│                    │    │                                             │
+│  Server 1 ─────────┼────┼─►                                           │
+│  Server 2 ─────────┼────┼─►                                           │
+│  Server 3 ─────────┼────┼─►  LOAD BALANCER                           │
+│                    │    │  (HAProxy/Nginx/AWS ALB)                   │
+│                    │    │         │                                   │
+│                    │    │    ┌────┴────┬────────┬────────┐           │
+│                    │    │    ▼         ▼        ▼        ▼           │
+│                    │    │ FastAPI   FastAPI  FastAPI  FastAPI        │
+│                    │    │ (node 1)  (node 2) (node 3) (node 4)       │
+│                    │    │         (auto-scaling group)                │
+│                    │    │              │                              │
+│                    │    │              ▼                              │
+│                    │    │       TimescaleDB (replicated)              │
+│                    │    │                                             │
+│  CTO Browser ──────┼────┼─► CDN (Cloudflare)                         │
+│  (dashboard)       │    │         │                                   │
+│                    │    │         ▼                                   │
+│                    │    │   Next.js Dashboard (static + API)          │
+│                    │    │                                             │
+└────────────────────┘    └─────────────────────────────────────────────┘

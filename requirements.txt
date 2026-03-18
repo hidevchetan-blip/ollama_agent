@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+openai
+ollama
+pydantic
+requests
+dotenv
+litellm
+razorpay
